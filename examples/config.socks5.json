@@ -1,0 +1,10 @@
+{
+  "_doc": "Generic SOCKS5-only proxy (e.g. a ssh -D tunnel or a SOCKS5 inbound). scheme 'socks5' makes verification and the git proxy URL use socks5h:// (remote DNS).",
+  "targets": ["github.com", "api.github.com"],
+  "checkPort": 443,
+  "proxy": { "host": "127.0.0.1", "port": 1080, "scheme": "socks5" },
+  "launch": { "command": null, "args": [], "waitPortMs": 30000 },
+  "process": { "names": [] },
+  "gitProxy": { "enable": true },
+  "hook": { "matchTargets": true }
+}

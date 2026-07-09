@@ -1,0 +1,14 @@
+{
+  "_doc": "sing-box (CLI/core). Assumes an inbound mixed proxy on 2080. Adjust port to your inbounds. Launch command runs the core directly with your config; process name is 'sing-box'.",
+  "targets": ["github.com", "api.github.com", "raw.githubusercontent.com"],
+  "checkPort": 443,
+  "proxy": { "host": "127.0.0.1", "port": 2080, "scheme": "http" },
+  "launch": {
+    "command": "sing-box",
+    "args": ["run", "-c", "/etc/sing-box/config.json"],
+    "waitPortMs": 30000
+  },
+  "process": { "names": ["sing-box"] },
+  "gitProxy": { "enable": true },
+  "hook": { "matchTargets": true }
+}

@@ -1,0 +1,14 @@
+{
+  "_doc": "Clash Verge (Rev) on Windows. macOS/Linux: change launch.command to e.g. '/Applications/Clash Verge.app/Contents/MacOS/clash-verge' or 'clash-verge'. Mixed-port 7897 handles both HTTP CONNECT and SOCKS5 — keep scheme 'http'.",
+  "targets": ["github.com", "api.github.com", "raw.githubusercontent.com"],
+  "checkPort": 443,
+  "proxy": { "host": "127.0.0.1", "port": 7897, "scheme": "http" },
+  "launch": {
+    "command": "C:\\Program Files\\Clash Verge\\clash-verge.exe",
+    "args": [],
+    "waitPortMs": 40000
+  },
+  "process": { "names": ["clash-verge", "verge-mihomo", "mihomo"] },
+  "gitProxy": { "enable": true },
+  "hook": { "matchTargets": true }
+}

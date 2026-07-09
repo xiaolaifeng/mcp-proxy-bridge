@@ -1,0 +1,50 @@
+{
+  "name": "mcp-proxy-bridge",
+  "version": "0.1.0",
+  "description": "MCP server + Claude Code hook that ensures a target host (e.g. github.com) is reachable via your local proxy, launching the proxy client if needed and configuring tools to route through it.",
+  "license": "MIT",
+  "author": "Robin Lee",
+  "homepage": "https://github.com/xiaolaifeng/mcp-proxy-bridge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolaifeng/mcp-proxy-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiaolaifeng/mcp-proxy-bridge/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "proxy",
+    "vpn",
+    "clash",
+    "v2ray",
+    "sing-box",
+    "github",
+    "bridge"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "mcp-proxy-bridge": "src/server.mjs",
+    "mcp-proxy-bridge-hook": "src/hook.mjs"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node src/server.mjs",
+    "config": "node src/server.mjs --print-config",
+    "init": "node src/server.mjs --init",
+    "hook:test-hit": "echo '{\"tool_input\":{\"command\":\"git pull origin main\"}}' | node src/hook.mjs",
+    "hook:test-miss": "echo '{\"tool_input\":{\"command\":\"docker ps\"}}' | node src/hook.mjs",
+    "prepublishOnly": "node src/server.mjs --print-config >/dev/null && echo 'config OK'"
+  }
+}

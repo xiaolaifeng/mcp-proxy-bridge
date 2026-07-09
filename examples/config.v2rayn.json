@@ -1,0 +1,14 @@
+{
+  "_doc": "v2rayN on Windows. Default HTTP proxy 10809, SOCKS5 10808. Core process is xray/v2ray.",
+  "targets": ["github.com", "api.github.com", "raw.githubusercontent.com"],
+  "checkPort": 443,
+  "proxy": { "host": "127.0.0.1", "port": 10809, "scheme": "http" },
+  "launch": {
+    "command": "C:\\Program Files\\v2rayN\\v2rayN.exe",
+    "args": [],
+    "waitPortMs": 40000
+  },
+  "process": { "names": ["v2rayN", "xray", "v2ray"] },
+  "gitProxy": { "enable": true },
+  "hook": { "matchTargets": true }
+}
